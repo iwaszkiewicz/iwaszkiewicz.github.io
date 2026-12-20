@@ -2050,7 +2050,7 @@ const osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 const map = L.map("map", {
   center: [50.4504, 30.5245],
   zoom: 12,
-  layers: [osmLayer, schools, silpos],
+  layers: [osmLayer, silpos],
 });
 
 const baseLayers = {
@@ -2058,7 +2058,7 @@ const baseLayers = {
 };
 
 const overlays = {
-  Houses: schools,
+  //Houses: schools, // uncomment to show houses in the menu
   Silpo: silpos,
 };
 
