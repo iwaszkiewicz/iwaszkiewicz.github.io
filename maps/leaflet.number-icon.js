@@ -81,8 +81,8 @@
       path.setAttribute("stroke-width", options.outlineWidth);
 
       icon.textContent = options.text;
-      icon.setAttribute("x", "7");
-      icon.setAttribute("y", "23");
+      icon.setAttribute("x", "6");
+      icon.setAttribute("y", "20");
       icon.setAttribute("class", "numbered-icons");
       icon.setAttribute("fill", options.iconColor);
 

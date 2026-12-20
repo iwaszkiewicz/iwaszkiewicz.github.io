@@ -502,7 +502,7 @@ const makeSchoolIcon = (rank) => {
     markerColor: "rgba(255, 255, 0, 0.5)",
     outlineColor: "#000",
     outlineWidth: 1,
-    iconSize: [31, 42], // Width and height of the icon
+    iconSize: [50, 64], // Width and height of the icon
   });
 };
 
@@ -603,16 +603,16 @@ const drawHouses = () => {
   // Борщагівська
   //drawHouse(50.448460, 30.469165, 23);
   // Havela 83d
-  drawHouse(50.42768471257935, 30.42043054735181, 50);
+  drawHouse(50.42768471257935, 30.42043054735181, '46/50');
   // Алекси Тихого
   //drawHouse(50.450133, 30.429801, 44);
   // Yaroslava Ivashkevycha St, 10
   //drawHouse(50.50499181598968, 30.45451828186324, 40);
   // Vasylenko 11
-  drawHouse(50.4453642071018, 30.422396063642054, 41);
+  drawHouse(50.4453642071018, 30.422396063642054, '48/41');
 
   // Heroyiv Kosmosu 1V
-  drawHouse(50.43178710512602, 30.388514634334157, 50);
+  drawHouse(50.43178710512602, 30.388514634334157, '43/50');
 };
 
 const drawLidls = () => {
