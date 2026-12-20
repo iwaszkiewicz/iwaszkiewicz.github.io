@@ -86,6 +86,13 @@
       icon.setAttribute("class", "numbered-icons");
       icon.setAttribute("fill", options.iconColor);
 
+      // Optional: larger text, centered in the pin (for short labels)
+      if (options.fontSize) {
+        icon.setAttribute("x", "15.5");
+        icon.setAttribute("text-anchor", "middle");
+        icon.style.fontSize = options.fontSize + "px";
+      }
+
       svg.appendChild(path);
       svg.appendChild(backgroundCircle);
       icongroup.appendChild(icon);
