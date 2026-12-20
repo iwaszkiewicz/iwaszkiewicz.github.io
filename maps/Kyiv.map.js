@@ -1750,6 +1750,7 @@ const silpoShops = [
 //#region schools
 // Source: OpenStreetMap, amenity=school in Kyiv (December 2026), without
 // art/sport/language schools and courses. id is the OpenStreetMap object.
+// Lyceum 328 shares a building with "Потенціал"; its pin is shifted ~30 m east.
 // ownership: registry.edbo.gov.ua ("state" = communal or state-owned).
 // nmt: NMT 2026 exam results from osvita.ua. The map shows the average score;
 // rating (their weighted score) and place are kept for reference, place is among 451 in Kyiv
@@ -1873,11 +1874,13 @@ const kyivSchools = [
   { id: "way/1358991953", lat: 50.499128, lon: 30.454903, name: "Ліцей №8", address: null, ownership: "state", nmt: { rating: 116.5, place: 352, average: 136.1, graduates: 69 } },
   { id: "way/142430038", lat: 50.523563, lon: 30.458047, name: "Ліцей №9", address: "проспект Дмитра Павличка, 5", ownership: "state", nmt: { rating: 118.4, place: 311, average: 138.2, graduates: 84 } },
   { id: "way/105520649", lat: 50.425588, lon: 30.390139, name: "Ліцей №13", address: "вулиця Василя Доманицького, 3", ownership: "state", nmt: { rating: 116.8, place: 342, average: 136.9, graduates: 40 } },
+  { id: "way/949199405", lat: 50.477285, lon: 30.594597, name: "Ліцей №14 Дніпровського району", address: "Воскресенський проспект, 3", ownership: "state", nmt: { rating: 123.9, place: 198, average: 145.6, graduates: 10 } },
   { id: "way/292007575", lat: 50.507542, lon: 30.453146, name: "Ліцей №14 ім. українського професора Сергія Грушевського", address: "Макіївська вулиця, 5", ownership: "state", nmt: { rating: 121.7, place: 236, average: 142.3, graduates: 68 } },
   { id: "way/491189391", lat: 50.397373, lon: 30.502091, name: "Ліцей №15", address: "Васильківська вулиця, 12-А", ownership: "state", nmt: { rating: 122.9, place: 219, average: 143.2, graduates: 101 } },
   { id: "relation/3877733", lat: 50.512662, lon: 30.451653, name: "Ліцей №16", address: null, ownership: "state", nmt: { rating: 130.5, place: 96, average: 152.9, graduates: 46 } },
   { id: "way/23685599", lat: 50.518676, lon: 30.504189, name: "Ліцей №20", address: null, ownership: "state", nmt: { rating: 126.7, place: 152, average: 148.4, graduates: 49 } },
   { id: "way/590818361", lat: 50.520686, lon: 30.46274, name: "Ліцей №29 ім. Петра Калинишевського", address: "вулиця Петра Калнишевського, 3-А", ownership: "state", nmt: { rating: 116.6, place: 345, average: 136.3, graduates: 75 } },
+  { id: "way/148092906", lat: 50.436953, lon: 30.511902, name: "Ліцей №33", address: "Володимирська вулиця, 79-Б", ownership: "state", nmt: { rating: 123, place: 216, average: 143.9, graduates: 55 } },
   { id: "way/461406731", lat: 50.433231, lon: 30.380411, name: "Ліцей №35", address: null, ownership: "state", nmt: { rating: 117.4, place: 331, average: 137.1, graduates: 80 } },
   { id: "way/131245769", lat: 50.452512, lon: 30.493365, name: "Ліцей №38", address: null, ownership: "state", nmt: { rating: 133.1, place: 68, average: 155.9, graduates: 44 } },
   { id: "way/182499505", lat: 50.484798, lon: 30.626525, name: "Ліцей №39 ім. Богдана Хмельницького", address: null, ownership: "state", nmt: { rating: 123.6, place: 206, average: 144.7, graduates: 54 } },
@@ -1904,6 +1907,7 @@ const kyivSchools = [
   { id: "way/848786911", lat: 50.472895, lon: 30.51258, name: "Ліцей №107 «Введенський»", address: "Введенська вулиця, 35", ownership: "state", nmt: { rating: 126.5, place: 156, average: 148.3, graduates: 38 } },
   { id: "way/347271517", lat: 50.395542, lon: 30.522085, name: "Ліцей №108", address: null, ownership: "state", nmt: { rating: 124.3, place: 189, average: 145.7, graduates: 46 } },
   { id: "way/133871681", lat: 50.413359, lon: 30.617105, name: "Ліцей №111", address: null, ownership: "state", nmt: { rating: 121, place: 258, average: 141.3, graduates: 82 } },
+  { id: "way/126609992", lat: 50.381926, lon: 30.49852, name: "Ліцей №116", address: "Сільськогосподарський провулок, 2", ownership: "state", nmt: { rating: 122.1, place: 230, average: 142.5, graduates: 88 } },
   { id: "way/627368393", lat: 50.487266, lon: 30.587672, name: "Ліцей №120", address: null, ownership: "state", nmt: { rating: 114, place: 388, average: 133.3, graduates: 67 } },
   { id: "node/5952522786", lat: 50.466674, lon: 30.520789, name: "Ліцей №124 «Спаський»", address: "Спаська вулиця, 8", ownership: "state", nmt: { rating: 126.7, place: 154, average: 148.5, graduates: 36 } },
   { id: "way/1361846498", lat: 50.44762, lon: 30.600516, name: "Ліцей №125", address: null, ownership: "state", nmt: { rating: 133, place: 69, average: 155.8, graduates: 51 } },
@@ -1944,6 +1948,7 @@ const kyivSchools = [
   { id: "way/160344381", lat: 50.463199, lon: 30.36119, name: "Ліцей №200", address: null, ownership: "state", nmt: { rating: 127.3, place: 144, average: 148.7, graduates: 74 } },
   { id: "way/825269618", lat: 50.426151, lon: 30.379969, name: "Ліцей №206 ім. Леся Курбаса", address: null, ownership: "state", nmt: { rating: 123.2, place: 212, average: 144.1, graduates: 64 } },
   { id: "way/1361846499", lat: 50.446522, lon: 30.600383, name: "Ліцей №208", address: null, ownership: "state", nmt: { rating: 142, place: 13, average: 165.9, graduates: 71 } },
+  { id: "way/44656247", lat: 50.422899, lon: 30.602084, name: "Ліцей №209 \"Сузір'я\"", address: "Березняківська вулиця, 32", ownership: "state", nmt: { rating: 123.9, place: 199, average: 144.8, graduates: 68 } },
   { id: "relation/13835329", lat: 50.500076, lon: 30.5091, name: "Ліцей №211", address: null, ownership: "state", nmt: { rating: 129.3, place: 112, average: 151.3, graduates: 61 } },
   { id: "way/79964567", lat: 50.50824, lon: 30.495521, name: "Ліцей №214", address: null, ownership: "state", nmt: { rating: 127.2, place: 147, average: 148.7, graduates: 68 } },
   { id: "way/825284752", lat: 50.436785, lon: 30.375277, name: "Ліцей №215", address: "Жмеринська вулиця, 20", ownership: "state", nmt: { rating: 114.1, place: 384, average: 134, graduates: 24 } },
@@ -1990,11 +1995,13 @@ const kyivSchools = [
   { id: "way/102958081", lat: 50.414324, lon: 30.639331, name: "Ліцей №303", address: null, ownership: "state", nmt: { rating: 121.8, place: 234, average: 142.1, graduates: 92 } },
   { id: "way/48789035", lat: 50.461755, lon: 30.341666, name: "Ліцей №304", address: null, ownership: "state", nmt: { rating: 126.4, place: 160, average: 147.4, graduates: 92 } },
   { id: "way/669861518", lat: 50.383138, lon: 30.700904, name: "Ліцей №305", address: null, ownership: "state", nmt: { rating: 117.8, place: 324, average: 137.8, graduates: 60 } },
-  { id: "way/367282775", lat: 50.526218, lon: 30.605462, name: "Ліцей №306 та Ліцей №307", address: null, ownership: "state", nmt: null },
+  { id: "way/40848960", lat: 50.52575, lon: 30.605832, name: "Ліцей №306", address: "Лісківська вулиця, 4-А", ownership: "state", nmt: { rating: 119.5, place: 284, average: 139.6, graduates: 77 } },
+  { id: "way/40848958", lat: 50.526601, lon: 30.606315, name: "Ліцей №307", address: "Лісківська вулиця, 4-Б", ownership: "state", nmt: { rating: 128.1, place: 135, average: 149.7, graduates: 67 } },
   { id: "relation/2175990", lat: 50.406102, lon: 30.633519, name: "Ліцей №309", address: "проспект Петра Григоренка, 21-Ж", ownership: "state", nmt: { rating: 118.7, place: 300, average: 138.3, graduates: 106 } },
   { id: "way/59854489", lat: 50.402559, lon: 30.638177, name: "Ліцей №315", address: null, ownership: "state", nmt: { rating: 135.1, place: 45, average: 157.2, graduates: 114 } },
   { id: "way/449567083", lat: 50.409654, lon: 30.407793, name: "Ліцей №317", address: null, ownership: "state", nmt: { rating: 124.4, place: 186, average: 145.4, graduates: 67 } },
   { id: "way/135647719", lat: 50.394868, lon: 30.639374, name: "Ліцей №323", address: null, ownership: "state", nmt: { rating: 125.3, place: 178, average: 146.3, graduates: 80 } },
+  { id: "relation/7706440", lat: 50.517969, lon: 30.512073, name: "Ліцей №328", address: "проспект Володимира Івасюка, 47", ownership: "state", nmt: { rating: 122.7, place: 221, average: 143.7, graduates: 46 } },
   { id: "way/110342945", lat: 50.408327, lon: 30.616058, name: "Ліцей №329 «Логос» ім. Георгія Гонгадзе", address: null, ownership: "state", nmt: { rating: 130.5, place: 97, average: 151.7, graduates: 132 } },
   { id: "relation/7168693", lat: 50.472964, lon: 30.418508, name: "Ліцей-інтернат №23 \"Кадетський корпус\"", address: null, ownership: "state", nmt: { rating: 116.3, place: 353, average: 136.5, graduates: 19 } },
   { id: "way/49683365", lat: 50.417423, lon: 30.637257, name: "МІЖНАРОДНА АМЕРИКАНСЬКА ШКОЛА І УНІВЕРСИТЕТ", address: null, ownership: "private", nmt: null },
@@ -2036,11 +2043,11 @@ const kyivSchools = [
   { id: "way/544477789", lat: 50.522079, lon: 30.520247, name: "Спеціалізована початкова школа №244", address: "Прирічна вулиця, 27-А", ownership: "state", nmt: null },
   { id: "way/764465725", lat: 50.436516, lon: 30.484259, name: "Спеціалізована школа № 7 ім. М. Рильського з поглибленим вивченням англійської мови", address: null, ownership: "state", nmt: { rating: 124.3, place: 193, average: 145.7, graduates: 34 } },
   { id: "way/159185706", lat: 50.405942, lon: 30.683862, name: "Спеціалізована школа № 113", address: "вулиця Вакуленчука, 50-А", ownership: "state", nmt: { rating: 123.7, place: 204, average: 145.2, graduates: 25 } },
+  { id: "way/55422474", lat: 50.480096, lon: 30.479037, name: "Спеціалізована школа №114", address: "Кирилівська вулиця, 87/89", ownership: "state", nmt: { rating: 117.5, place: 329, average: 138.1, graduates: 11 } },
   { id: "way/825373037", lat: 50.431833, lon: 30.47922, name: "Спеціалізована школа №115 ім. Івана Огієнка", address: "Кавказька вулиця, 10", ownership: "state", nmt: { rating: 131, place: 89, average: 153.4, graduates: 47 } },
   { id: "way/175428782", lat: 50.477103, lon: 30.633272, name: "Спеціалізована школа №152", address: null, ownership: "state", nmt: null },
   { id: "way/143857892", lat: 50.53043, lon: 30.603603, name: "Спеціалізована школа №320", address: null, ownership: "state", nmt: { rating: 121.7, place: 241, average: 142.3, graduates: 65 } },
   { id: "relation/15667329", lat: 50.493301, lon: 30.59304, name: "Спеціалізована школа №325", address: "проспект Романа Шухевича, 22-Б", ownership: "state", nmt: { rating: 133.9, place: 57, average: 157.4, graduates: 7 } },
-  { id: "way/949199405", lat: 50.477285, lon: 30.594597, name: "Спеціалізована школа-інтернат І-ІІ ступенів №14", address: null, ownership: "state", nmt: null },
   { id: "way/228447469", lat: 50.4858, lon: 30.590855, name: "Спеціальна школа №18", address: null, ownership: "state", nmt: { rating: 88.1, place: 451, average: 103.5, graduates: 10 } },
   { id: "way/1450227093", lat: 50.543518, lon: 30.345852, name: "Спеціальна школа-інтернат №4", address: null, ownership: "state", nmt: { rating: 125.6, place: 175, average: 147.6, graduates: 8 } },
   { id: "relation/16073715", lat: 50.354534, lon: 30.477417, name: "Спеціальна школа-інтернат №7", address: null, ownership: "state", nmt: null },
