@@ -3527,8 +3527,9 @@ const industrialKinds = {
   tec: {
     label: "Теплоелектроцентраль",
     layer: tecZones,
-    color: "#8a3000",
-    fillColor: "#e65100",
+    color: "#000",
+    fillColor: "#2b2b2b",
+    fillOpacity: 0.7, // darker than the grey unknown zones
   },
   production: {
     label: "Виробництво / енергетика",
@@ -3551,9 +3552,15 @@ const industrialKinds = {
 };
 
 const drawIndustrialZone = ({ kind, name, area, rings }) => {
-  const { label, layer, color, fillColor } = industrialKinds[kind];
+  const {
+    label,
+    layer,
+    color,
+    fillColor,
+    fillOpacity = 0.4,
+  } = industrialKinds[kind];
 
-  L.polygon(rings, { color, weight: 2, fillColor, fillOpacity: 0.4 })
+  L.polygon(rings, { color, weight: 2, fillColor, fillOpacity })
     .bindPopup(`<b>${name ?? "Промзона без назви"}</b><br>${label}<br>${area} га`)
     .addTo(layer);
 };
