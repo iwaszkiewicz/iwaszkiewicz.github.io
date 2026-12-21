@@ -6807,8 +6807,10 @@ const schoolData = [
   }
 ];
 
+const tramStopColor = "#00f";
+
 const tramStopIcon = L.divIcon({
-  html: "<div style='background-color:#00f; color:#fff; width:15px; height:15px;'><i class='material-icons'>tram</i></div>",
+  html: `<div style='background-color:${tramStopColor}; color:#fff; width:15px; height:15px;'><i class='material-icons'>tram</i></div>`,
   iconSize: [15, 15],
   iconAnchor: [10, 10],
 });
@@ -6851,7 +6853,9 @@ const malls = L.layerGroup();
 const tramStops = L.layerGroup();
 const floodPolygon = L.layerGroup();
 
-L.polygon(floodPolygonData, { color: 'red', fillColor: 'blue', fillOpacity: 0.2 })
+const floodStyle = { color: "red", fillColor: "blue", fillOpacity: 0.2 };
+
+L.polygon(floodPolygonData, floodStyle)
   .addTo(floodPolygon);
 
 
@@ -6870,11 +6874,13 @@ const schoolIconOptions = {
   iconSize: [31, 42], // Width and height of the icon
 }
 
+const top10SchoolColor = "rgba(255, 255, 0, 0.5)";
+
 const makeTop10SchoolIcon = (rank) => {
   return L.NumberIcon.icon({
     ...schoolIconOptions,
     text: `${rank}`,
-    markerColor: "rgba(255, 255, 0, 0.5)",
+    markerColor: top10SchoolColor,
   });
 };
 
@@ -7062,8 +7068,18 @@ const baseLayers = {
   OpenStreetMap: osmLayer,
 };
 
+// Layer name with a colour sample for the menu
+const withSwatch = (name, fill, border = "#000") =>
+  `<span class="legend-swatch" style="background:${fill};border-color:${border}"></span>${name}`;
+
 const overlays = {
-  "Lux Med": luxMeds,
+  [withSwatch("Lux Med", luxMedIcon.options.markerColor)]: luxMeds,
+  [withSwatch("Lidl", lidlIcon.options.markerColor)]: lidls,
+  [withSwatch("TOP-10 Schools", top10SchoolColor)]: top10Schools,
+  [withSwatch("Schools", schoolIconOptions.markerColor)]: schools,
+  [withSwatch("Malls", mallStyle.fillColor, mallStyle.color)]: malls,
+  [withSwatch("Tram stops", tramStopColor)]: tramStops,
+  [withSwatch("1997 flood", floodStyle.fillColor, floodStyle.color)]: floodPolygon,
 };
 
 var layerControl = L.control
@@ -7072,9 +7088,3 @@ var layerControl = L.control
   })
   .addTo(map);
 
-layerControl.addOverlay(lidls, "Lidl");
-layerControl.addOverlay(top10Schools, "TOP-10 Schools");
-layerControl.addOverlay(schools, "Schools");
-layerControl.addOverlay(malls, "Malls");
-layerControl.addOverlay(tramStops, "Tram stops");
-layerControl.addOverlay(floodPolygon, "1997 flood");
