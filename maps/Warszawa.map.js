@@ -383,6 +383,7 @@ const luxMeds = L.layerGroup();
 const schools = L.layerGroup();
 const biedronkas = L.layerGroup();
 const lidls = L.layerGroup();
+const hypermarkets = L.layerGroup();
 const malls = L.layerGroup();
 const metroBlueLine = L.layerGroup();
 const metroRedLine = L.layerGroup();
@@ -423,6 +424,15 @@ const lidlIcon = L.IconMaterial.icon({
   icon: "shopping_cart",
   iconColor: "#FFF",
   markerColor: "rgba(0, 0, 255, 0.5)",
+  outlineColor: "#000",
+  outlineWidth: 1,
+  iconSize: [31, 42], // Width and height of the icon
+});
+
+const hypermarketIcon = L.IconMaterial.icon({
+  icon: "shopping_cart",
+  iconColor: "#FFF",
+  markerColor: "rgba(227, 0, 15, 0.5)",
   outlineColor: "#000",
   outlineWidth: 1,
   iconSize: [31, 42], // Width and height of the icon
@@ -474,6 +484,20 @@ const drawLidl = (lat, lng) => {
     fillOpacity: 0.3,
     radius: 900,
   }).addTo(lidls);
+};
+
+const drawHypermarket = (lat, lng, brand) => {
+  L.marker([lat, lng], { icon: hypermarketIcon })
+    .bindPopup(`<b>${brand}</b>`)
+    .addTo(hypermarkets);
+  L.circle([lat, lng], {
+    color: "transparent",
+    fillColor: "#e3000f",
+    fillOpacity: 0.3,
+    radius: 900,
+  })
+    .bindPopup(`<b>${brand}</b>`)
+    .addTo(hypermarkets);
 };
 
 const drawSchool = (lat, lng, rank) => {
@@ -600,6 +624,37 @@ const drawLidls = () => {
   //drawLidl(52.3277986, 20.9920833); //
 };
 
+// Source: OpenStreetMap, shop=supermarket with brand Auchan or Kaufland
+// (December 2026), without Easy Auchan convenience shops
+const drawHypermarkets = () => {
+  drawHypermarket(52.156107, 21.0334003, "Auchan"); // no address in OSM
+  drawHypermarket(52.1994568, 21.0325147, "Auchan"); // Konduktorska 2
+  drawHypermarket(52.2465737, 21.0854225, "Auchan"); // Kobielska 23
+  drawHypermarket(52.1986191, 20.9778877, "Auchan"); // Mołdawska 7/7a
+  drawHypermarket(52.2309929, 21.0606539, "Auchan"); // Meksykańska 8
+  drawHypermarket(52.1412169, 21.0274063, "Auchan"); // Puławska 427
+  drawHypermarket(52.2347585, 20.9597469, "Auchan"); // Sokołowska 9
+  drawHypermarket(52.2673496, 20.9635441, "Auchan"); // Władysława Broniewskiego 28
+  drawHypermarket(52.2546409, 20.9936287, "Auchan"); // no address in OSM
+  drawHypermarket(52.3286977, 20.940048, "Auchan"); // no address in OSM
+  drawHypermarket(52.2953017, 21.0003125, "Auchan"); // Modlińska 8
+  drawHypermarket(52.1921048, 20.9091482, "Auchan"); // Dzieci Warszawy 28
+  drawHypermarket(52.1902569, 20.8886529, "Auchan"); // Generała Kazimierza Sosnkowskiego 11
+  drawHypermarket(52.1712797, 20.9345813, "Auchan"); // Aleja Krakowska 61
+  drawHypermarket(52.1963164, 20.8665435, "Auchan"); // Warszawska 35
+  drawHypermarket(52.2425473, 20.9307282, "Auchan"); // Górczewska 124
+  drawHypermarket(52.2354104, 21.1188913, "Auchan"); // Jubilerska 1/3
+  drawHypermarket(52.2325141, 21.0932807, "Kaufland"); // Generała Augusta Emila Fieldorfa „Nila” 41
+  drawHypermarket(52.263913, 21.0596301, "Kaufland"); // no address in OSM
+  drawHypermarket(52.2311537, 20.8954376, "Kaufland"); // Batalionów Chłopskich 73
+  drawHypermarket(52.2632793, 21.0505007, "Kaufland"); // no address in OSM
+  drawHypermarket(52.2401527, 20.9051948, "Kaufland"); // Górczewska 218
+  drawHypermarket(52.3346389, 20.9631398, "Kaufland"); // Józefa Mehoffera 84
+  drawHypermarket(52.2423838, 21.1607273, "Kaufland"); // Korkowa 165A
+  drawHypermarket(52.224244, 20.9256985, "Kaufland"); // no address in OSM
+  drawHypermarket(52.2080842, 21.1673235, "Kaufland"); // Kazimierza Szpotańskiego 10
+};
+
 const drawLuxmeds = () => {
   drawLuxMed(52.253192, 20.9843985); // Al. Jana Pawła II 78
   drawLuxMed(52.2078101, 20.9441119); // Al. Jerozolimskie 162
@@ -643,6 +698,7 @@ const drawMetro = () => {
 
 drawSchools();
 drawLidls();
+drawHypermarkets();
 drawLuxmeds();
 drawMetro();
 
@@ -673,6 +729,7 @@ var layerControl = L.control
   .addTo(map);
 
 layerControl.addOverlay(lidls, "Lidl");
+layerControl.addOverlay(hypermarkets, "Auchan, Kaufland");
 layerControl.addOverlay(luxMeds, "Lux Med");
 layerControl.addOverlay(malls, "Malls");
 layerControl.addOverlay(metroBlueLine, "Metro Blue Line");
