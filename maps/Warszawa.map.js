@@ -1452,8 +1452,44 @@ const baseLayers = {
   OpenStreetMap: osmLayer,
 };
 
+// Layer name with a colour sample for the menu
+const withSwatch = (name, fill, border = "#000") =>
+  `<span class="legend-swatch" style="background:${fill};border-color:${border}"></span>${name}`;
+
 const overlays = {
-  Schools: schools,
+  [withSwatch("Schools", schoolIcon.options.markerColor)]: schools,
+  [withSwatch("Lidl", lidlIcon.options.markerColor)]: lidls,
+  [withSwatch("Auchan, Kaufland", hypermarketIcon.options.markerColor)]: hypermarkets,
+  [withSwatch("Lux Med", luxMedIcon.options.markerColor)]: luxMeds,
+  [withSwatch("Malls", mallStyle.fillColor, mallStyle.color)]: malls,
+  [withSwatch(
+    "Medical clusters",
+    medicalStyle.fillColor,
+    medicalStyle.color
+  )]: medicalClusters,
+  [withSwatch("Parks", parkStyle.fillColor, parkStyle.color)]: parks,
+  [withSwatch(
+    "EC (power plants)",
+    industrialKinds.tec.fillColor,
+    industrialKinds.tec.color
+  )]: tecZones,
+  [withSwatch(
+    "Industrial: production",
+    industrialKinds.production.fillColor,
+    industrialKinds.production.color
+  )]: productionZones,
+  [withSwatch(
+    "Industrial: warehouses, depots",
+    industrialKinds.storage.fillColor,
+    industrialKinds.storage.color
+  )]: storageZones,
+  [withSwatch(
+    "Industrial: unknown",
+    industrialKinds.unknown.fillColor,
+    industrialKinds.unknown.color
+  )]: unknownZones,
+  [withSwatch("Metro Blue Line", "#00f", "#00f")]: metroBlueLine,
+  [withSwatch("Metro Red Line", "#f00", "#f00")]: metroRedLine,
 };
 
 var layerControl = L.control
@@ -1461,19 +1497,6 @@ var layerControl = L.control
     collapsed: false,
   })
   .addTo(map);
-
-layerControl.addOverlay(lidls, "Lidl");
-layerControl.addOverlay(hypermarkets, "Auchan, Kaufland");
-layerControl.addOverlay(luxMeds, "Lux Med");
-layerControl.addOverlay(malls, "Malls");
-layerControl.addOverlay(medicalClusters, "Medical clusters");
-layerControl.addOverlay(parks, "Parks");
-layerControl.addOverlay(tecZones, "EC (power plants)");
-layerControl.addOverlay(productionZones, "Industrial: production");
-layerControl.addOverlay(storageZones, "Industrial: warehouses, depots");
-layerControl.addOverlay(unknownZones, "Industrial: unknown");
-layerControl.addOverlay(metroBlueLine, "Metro Blue Line");
-layerControl.addOverlay(metroRedLine, "Metro Red Line");
 
 // Parks are big: keep them under the other areas so those stay clickable.
 // Smallest first, so the biggest parks end up at the very back.
