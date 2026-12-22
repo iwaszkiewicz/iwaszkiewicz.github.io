@@ -7417,7 +7417,9 @@ const drawHypermarket = (lat, lng, brand) => {
     fillColor: "#e3000f",
     fillOpacity: 0.3,
     radius: 900,
-  }).addTo(hypermarkets);
+  })
+    .bindPopup(`<b>${brand}</b>`)
+    .addTo(hypermarkets);
 };
 
 // Source: OpenStreetMap, shop=supermarket (December 2026), without
