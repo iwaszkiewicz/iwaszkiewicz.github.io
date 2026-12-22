@@ -7165,6 +7165,7 @@ const top10Schools = L.layerGroup();
 const schools = L.layerGroup();
 const biedronkas = L.layerGroup();
 const lidls = L.layerGroup();
+const hypermarkets = L.layerGroup();
 const malls = L.layerGroup();
 const medicalClusters = L.layerGroup();
 const parks = L.layerGroup();
@@ -7259,6 +7260,15 @@ const lidlIcon = L.IconMaterial.icon({
   icon: "shopping_cart",
   iconColor: "#FFF",
   markerColor: "rgba(0, 0, 255, 0.5)",
+  outlineColor: "#000",
+  outlineWidth: 1,
+  iconSize: [31, 42], // Width and height of the icon
+});
+
+const hypermarketIcon = L.IconMaterial.icon({
+  icon: "shopping_cart",
+  iconColor: "#FFF",
+  markerColor: "rgba(227, 0, 15, 0.5)",
   outlineColor: "#000",
   outlineWidth: 1,
   iconSize: [31, 42], // Width and height of the icon
@@ -7398,6 +7408,33 @@ const drawLidls = () => {
   drawLidl(51.047482, 16.966899); // Bielany Wrocławskie, ul. Tyniecka 1
 };
 
+const drawHypermarket = (lat, lng, brand) => {
+  L.marker([lat, lng], { icon: hypermarketIcon })
+    .bindPopup(`<b>${brand}</b>`)
+    .addTo(hypermarkets);
+  L.circle([lat, lng], {
+    color: "transparent",
+    fillColor: "#e3000f",
+    fillOpacity: 0.3,
+    radius: 900,
+  }).addTo(hypermarkets);
+};
+
+// Source: OpenStreetMap, shop=supermarket (December 2026), without
+// Easy Auchan convenience shops and the Auchan fuel station
+const drawHypermarkets = () => {
+  drawHypermarket(51.1423056, 17.0871432, "Auchan"); // Bolesława Krzywoustego 126 (CH Korona)
+  drawHypermarket(51.0868594, 17.0478848, "Auchan"); // Hubska 102-118
+  drawHypermarket(51.1276907, 17.049342, "Auchan"); // Ustronie 1-3
+  drawHypermarket(51.0589427, 17.0090475, "Auchan"); // Zwycięska 14a-14b
+  drawHypermarket(51.0534522, 16.9721689, "Auchan"); // Bielany Wrocławskie, ul. Francuska 6
+  drawHypermarket(51.092461, 17.0307863, "Kaufland"); // Sieradzka 7
+  drawHypermarket(51.1370637, 17.0675406, "Kaufland"); // Jana Długosza 74
+  drawHypermarket(51.1214944, 17.0161056, "Kaufland"); // no address in OSM
+  drawHypermarket(51.1220056, 16.9897201, "Kaufland"); // no address in OSM
+  drawHypermarket(51.0842163, 17.0462853, "Kaufland"); // no address in OSM
+};
+
 const drawTop10School = (lat, lng, rank) => {
   const icon = makeTop10SchoolIcon(rank ?? 80);
 
@@ -7472,6 +7509,7 @@ const drawLuxmeds = () => {
 
 drawLuxmeds();
 drawLidls();
+drawHypermarkets();
 //drawTop10Schools();
 drawSchools();
 drawMalls();
@@ -7497,6 +7535,7 @@ const withSwatch = (name, fill, border = "#000") =>
 const overlays = {
   [withSwatch("Lux Med", luxMedIcon.options.markerColor)]: luxMeds,
   [withSwatch("Lidl", lidlIcon.options.markerColor)]: lidls,
+  [withSwatch("Auchan, Kaufland", hypermarketIcon.options.markerColor)]: hypermarkets,
   [withSwatch("TOP-10 Schools", top10SchoolColor)]: top10Schools,
   [withSwatch("Schools", schoolIconOptions.markerColor)]: schools,
   [withSwatch("Malls", mallStyle.fillColor, mallStyle.color)]: malls,
